@@ -1,0 +1,15 @@
+#!url=https://raw.githubusercontent.com/xuzg999-eng/sr-config/main/awavenue-ads-nojd.srmodule
+#!name=AWAvenue 秋风广告规则（去京东版）
+#!desc=秋风广告规则远程域名表 REJECT，京东主 API 与客服域名例外直连防误伤；域名表每日自动更新
+#!author=TG-Twilight[https://github.com/TG-Twilight]
+#!homepage=https://github.com/TG-Twilight/AWAvenue-Ads-Rule
+#!category=广告拦截
+#!system=ios
+
+[Rule]
+# 京东例外：主 API 与客服聊天不拦，防京东卡顿（须排在域名表之前）
+DOMAIN,mapi.m.jd.com,DIRECT
+DOMAIN,chat1.jd.com,DIRECT
+
+# 秋风广告规则域名表（上游维护，远程缓存，每 24 小时更新）
+DOMAIN-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge.list,REJECT,update-interval=86400
