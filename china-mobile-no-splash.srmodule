@@ -1,0 +1,13 @@
+#!url=https://raw.githubusercontent.com/xuzg999-eng/sr-config/main/china-mobile-no-splash.srmodule
+#!name=中国移动仅去开屏
+#!desc=只拦中国移动 App 启动配置与广告列表接口，无脚本；异常停用本模块即可回退
+#!category=广告拦截
+#!system=ios
+
+[URL Rewrite]
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList - reject-200
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject-200
+^https?:\/\/clientaccess\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, clientaccess.10086.cn
